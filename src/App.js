@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
-import { API_ENDPOINT, API_KEY, SEARCH, TRENDING } from "../src/api";
+import { API_ENDPOINT, HARDCODED_API_KEY, SEARCH, TRENDING } from "../src/api";
 import "./App.css";
 
 // https://developers.giphy.com/docs/api/endpoint/
+
+
+const API_KEY = process.env.REACT_APP_GIPHY_API_KEY ?? HARDCODED_API_KEY;
 
 function App() {
   const [trendingData, setTrendingData] = useState([]);
